@@ -15,8 +15,12 @@ import java.io.File
 class SmokeTest {
     @get:Rule val app = createAndroidComposeRule<MainActivity>()
 
-    private fun await(text: String) = app.waitUntil(15_000) {
-        app.onAllNodesWithText(text).fetchSemanticsNodes().isNotEmpty()
+    private fun await(text: String) {
+        try {
+            app.waitUntil(15_000) { app.onAllNodesWithText(text).fetchSemanticsNodes().isNotEmpty() }
+        } catch (e: ComposeTimeoutException) {
+            throw AssertionError("Never saw \"$text\"", e)
+        }
     }
 
     private fun tap(text: String) {
@@ -73,7 +77,7 @@ class SmokeTest {
             scrollTap(card)
             await(expected); shot("05-screen-$i")
             back()
-            await("Choose a practice")
+            await("Create")
         }
 
         scrollTap("Goals"); tap("New goal"); type("What do you want?", "Run five kilometres"); tap("Save")
