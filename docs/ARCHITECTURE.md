@@ -29,6 +29,6 @@ Compose screen → ViewModel (StateFlow) → DAO / repository / service → Room
 ## Roadmap
 | Phase | State |
 |---|---|
-| 1–9: setup, design, screens, coach, reminders, settings | code written, not yet compiled |
-| 10: testing | logic and backend tests pass; device testing pending |
-| 11: APK | pending first successful build |
+| 1–9: setup, design, screens, coach, reminders, settings | built; main screens pass the emulator walk-through |
+| 10: testing | automated tests pass; physical phone testing pending |
+| 11: APK | debug APK built by GitHub Actions; signed release pending |

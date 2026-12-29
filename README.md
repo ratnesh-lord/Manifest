@@ -2,15 +2,16 @@
 
 *Think it. Feel it. Become it.* A native Android app (Kotlin, Jetpack Compose, Room, Hilt).
 
-> **Build status:** this source has **not yet been compiled as an Android app**. It was written where Google's
-> Android libraries were unreachable. The pure Kotlin logic and the backend were tested; see `docs/TESTING.md`.
-> Expect to fix some compile errors on the first build.
+> **Build status:** the debug APK builds on GitHub Actions, unit tests pass, and an automated walk-through passes
+> on Android 10 and Android 16 emulators. It has not been tested on a physical phone. See `docs/TESTING.md`.
 
-## Get an APK without a computer (GitHub Actions)
-1. Create a private GitHub repository and upload this folder's contents, including `.github/`.
-2. Open **Actions → Build APK**. It runs on each push, or tap **Run workflow**.
-3. When it succeeds, download the `manifest-debug-apk` artifact, unzip it and open the APK on the phone,
-   allowing installs from that source. If it fails, copy the error log into the chat.
+## Get the APK
+1. Open the repository's **Actions** tab and choose the latest green **Build APK** run.
+2. Under **Artifacts**, download `manifest-debug-apk` (sign in to GitHub first).
+3. Unzip it, open `app-debug.apk` and allow installs from that source.
+
+Each GitHub build may be signed with a different debug key, so updating can require uninstalling first.
+Export a backup in Profile before you do. A signed release build (below) avoids this.
 
 ## Build in Android Studio
 Open the folder, let it sync (JDK 17, Android SDK 36), then run `app`, or run `./gradlew assembleDebug`.

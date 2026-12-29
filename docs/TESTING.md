@@ -1,11 +1,17 @@
 # Testing
 
-## Run so far
+## Automated (every push, GitHub Actions)
 - `LogicTest`: 12 tests on streaks, reminder timing, formatting, rich text and the offline coach.
+- On Android 10 (API 29) and Android 16 (API 36) emulators: `DatabaseTest` (cascade delete) and `SmokeTest`
+  (onboarding, a vision board, every practice screen, saving a goal and journal entry, activity recreation),
+  then a force-stop and relaunch that must land on Home.
+
+## Run by hand
 - `backend/server.test.mjs`: 4 tests (`node --test backend/*.test.mjs`).
 
-## Not yet run
-- Android compilation, `DatabaseTest` (`gradle connectedDebugAndroidTest`), and anything on a device.
+## Not yet verified
+- A physical phone, release (minified) build, notification delivery, audio output, exported image contents,
+  backup/restore, offline mode, TalkBack, and the online AI coach against a real model.
 
 ## Checklist on the phone
 1. Install, finish onboarding, force-stop and reopen: you land on Home.
